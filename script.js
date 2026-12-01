@@ -1,3 +1,18 @@
+const themeToggle = document.querySelector('.theme-toggle');
+function setPortfolioTheme(theme) {
+  const isDark = theme === 'dark';
+  document.documentElement.dataset.theme = isDark ? 'dark' : 'light';
+  themeToggle.innerHTML = `<span aria-hidden="true">${isDark ? '☼' : '☾'}</span>`;
+  themeToggle.setAttribute('aria-label', `Switch to ${isDark ? 'light' : 'dark'} mode`);
+  themeToggle.title = `Switch to ${isDark ? 'light' : 'dark'} mode`;
+  document.querySelector('meta[name="theme-color"]').content = isDark ? '#090a12' : '#f5f5f7';
+  try { localStorage.setItem('mayank-portfolio-theme', isDark ? 'dark' : 'light'); } catch {}
+}
+setPortfolioTheme(document.documentElement.dataset.theme || 'light');
+themeToggle?.addEventListener('click', () => {
+  setPortfolioTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
+});
+
 const nav = document.querySelector('.nav');
 const menuButton = document.querySelector('.menu-toggle');
 menuButton?.addEventListener('click', () => {
