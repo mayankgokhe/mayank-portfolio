@@ -8,7 +8,12 @@
   <title>Mayank Gokhe — Curious Builder</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">  <script>
+    try {
+      const savedTheme = localStorage.getItem('mayank-portfolio-theme');
+      if (savedTheme === 'dark' || savedTheme === 'light') document.documentElement.dataset.theme = savedTheme;
+    } catch {}
+  </script>
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
 </head>
@@ -19,7 +24,7 @@
     <nav class="nav" aria-label="Main navigation">
       <a href="#about">About</a><a href="#projects">Projects</a><a href="#photos">Photos</a><a href="#learning">Learning</a>
     </nav>
-    <a class="header-link" href="https://github.com/mayankgokhe" target="_blank" rel="noreferrer">GitHub <span>↗</span></a>
+    <a class="header-link" href="https://github.com/mayankgokhe" target="_blank" rel="noreferrer">GitHub <span>↗</span></a>    <button class="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch to dark mode"><span aria-hidden="true">☾</span></button>
     <button class="menu-toggle" aria-label="Open menu" aria-expanded="false"><i></i><i></i></button>
   </header>
 
